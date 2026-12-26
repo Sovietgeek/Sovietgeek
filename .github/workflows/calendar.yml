@@ -1,0 +1,24 @@
+name: Daily 3D calendar
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: profile-calendar
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/calendar_graph.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add assets/calendar.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh contribution calendar"
+          git push
