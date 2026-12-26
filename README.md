@@ -2,7 +2,7 @@
 
 # Utkarsh Yadav
 
-**Java Backend Developer · B.Tech CSE, Galgotias University · Class of 2027**
+**Java Backend Developer · AI Engineering · B.Tech CSE, Galgotias University · Class of 2027**
 
 [Portfolio](https://sovietgeek.github.io/My-Portfolio/) · [LinkedIn](https://www.linkedin.com/in/utkarshyadav/) · [GitHub repositories](https://github.com/Sovietgeek?tab=repositories)
 
@@ -10,14 +10,29 @@
 
 I build Java and Spring Boot backends for problems like keeping API docs in sync with code and finding the nearest available ambulance. I worked on a sustainability app as a Java Full Stack Developer Intern at Infosys Springboard. I practice data structures and algorithms in Java and hold the Oracle Cloud Infrastructure 2025 Generative AI Professional certification.
 
-## Tech stack
+## Java backend
 
-| Area | Technologies |
+| Area | Skills |
 | --- | --- |
-| Backend | Java 17/21, Spring Boot, Spring MVC, Spring AI, REST APIs |
-| Databases | MySQL, PostgreSQL |
-| Frontend | JavaScript, TypeScript, React, Next.js, HTML, CSS |
-| Build and testing | Maven, Docker, Git, GitHub Actions, Postman |
+| Core Java | Java 17 & 21, object-oriented design, collections, data structures and algorithms |
+| APIs | Spring Boot, Spring MVC, REST, request validation, OpenAPI, Swagger UI |
+| Security | Spring Security, JWT authentication, access control |
+| Persistence | Spring Data JPA, MySQL, PostgreSQL, H2, Flyway migrations |
+| Reliability | Transactions, row-level locking, idempotency, background jobs, Spring Boot Actuator |
+| Testing and delivery | Maven, Postman, Spring Boot tests, Git, GitHub Actions, Docker Compose |
+
+## AI engineering
+
+In [DocuMind AI](https://github.com/Sovietgeek/Documind-AI), I combine keyword and semantic search so developers can trace an answer back to a page in a PDF or a line of code.
+
+| Area | Skills |
+| --- | --- |
+| Model integration | Spring AI, Ollama, Llama 3.2, OpenAI embeddings |
+| Document processing | JavaParser, Apache PDFBox, text chunking, token counting |
+| Retrieval-augmented generation (RAG) | Vector embeddings, Qdrant, cosine similarity, BM25, reciprocal rank fusion |
+| Evaluation | Retrieval tests, source citations, handling conflicting evidence and unanswered questions |
+
+**Frontend** · JavaScript, TypeScript, React, Next.js, HTML, CSS
 
 ## Projects
 
@@ -33,8 +48,6 @@ I build Java and Spring Boot backends for problems like keeping API docs in sync
 
 ## GitHub contributions
 
-[![3D GitHub contribution calendar showing 252 contributions across 75 active days, December 27, 2025 through December 26, 2026](assets/contributions.png)](https://github.com/Sovietgeek#js-contribution-activity)
+[![Animated 3D calendar of my GitHub contributions over the last 365 days](assets/calendar.svg)](https://github.com/Sovietgeek#js-contribution-activity)
 
-**252 contributions across 75 active days** · Dec 27, 2025 to Dec 26, 2026
-
-[View current activity on GitHub](https://github.com/Sovietgeek#js-contribution-activity)
+[View activity](https://github.com/Sovietgeek#js-contribution-activity) · [Daily refresh history](https://github.com/Sovietgeek/Sovietgeek/actions/workflows/calendar.yml)
