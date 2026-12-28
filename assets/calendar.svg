@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310">
-<title>256 contributions across 77 active days, 2025-12-28 through 2026-12-27</title>
+<title>256 contributions across 77 active days, 2025-12-29 through 2026-12-28</title>
 <style>
 text {font-family:Arial,sans-serif}
 @media (prefers-reduced-motion:no-preference) {
@@ -11,9 +11,6 @@ text {font-family:Arial,sans-serif}
 </style>
 <rect width="1200" height="310" rx="16" fill="#071225"/>
 <circle class="live" cx="770" cy="49" r="6" fill="#73f3cf"/>
-<polygon points="147.2,131.5 137.3,137.7 137.3,139.7 147.2,133.5" fill="#10233F"/>
-<polygon points="137.3,137.7 122.1,137.2 122.1,139.2 137.3,139.7" fill="#162D4C"/>
-<polygon points="132.0,131.0 147.2,131.5 137.3,137.7 122.1,137.2" fill="#203656"/>
 <polygon points="166.2,132.1 156.3,138.3 156.3,140.3 166.2,134.1" fill="#10233F"/>
 <polygon points="156.3,138.3 141.1,137.8 141.1,139.8 156.3,140.3" fill="#162D4C"/>
 <polygon points="151.0,131.6 166.2,132.1 156.3,138.3 141.1,137.8" fill="#203656"/>
@@ -618,6 +615,9 @@ text {font-family:Arial,sans-serif}
 <polygon points="323.2,171.3 313.3,177.5 313.3,179.5 323.2,173.3" fill="#10233F"/>
 <polygon points="313.3,177.5 298.1,177.0 298.1,179.0 313.3,179.5" fill="#162D4C"/>
 <polygon points="308.0,170.8 323.2,171.3 313.3,177.5 298.1,177.0" fill="#203656"/>
+<polygon points="1122.2,171.8 1112.3,178.0 1112.3,180.0 1122.2,173.8" fill="#10233F"/>
+<polygon points="1112.3,178.0 1097.1,177.5 1097.1,179.5 1112.3,180.0" fill="#162D4C"/>
+<polygon points="1107.0,171.3 1122.2,171.8 1112.3,178.0 1097.1,177.5" fill="#203656"/>
 <polygon points="862.2,171.9 852.3,178.0 852.3,180.0 862.2,173.9" fill="#10233F"/>
 <polygon points="852.3,178.0 837.1,177.5 837.1,179.5 852.3,180.0" fill="#162D4C"/>
 <polygon points="847.0,171.4 862.2,171.9 852.3,178.0 837.1,177.5" fill="#203656"/>
@@ -1262,7 +1262,7 @@ text {font-family:Arial,sans-serif}
 </g>
 <text x="37" y="52.2" font-size="34" font-weight="700" fill="#F1F6FF">256 contributions</text>
 <text x="38" y="84.6" font-size="17" font-weight="400" fill="#A7BAD7">77 active days</text>
-<text x="796" y="54.2" font-size="19" font-weight="400" fill="#CADAF1">Dec 28, 2025  to  Dec 27, 2026</text>
+<text x="796" y="54.2" font-size="19" font-weight="400" fill="#CADAF1">Dec 29, 2025  to  Dec 28, 2026</text>
 <text x="33.2" y="218.6" font-size="15" font-weight="400" fill="#A7BAD7">Jan</text>
 <text x="128.2" y="221.7" font-size="15" font-weight="400" fill="#A7BAD7">Feb</text>
 <text x="204.2" y="224.1" font-size="15" font-weight="400" fill="#A7BAD7">Mar</text>
