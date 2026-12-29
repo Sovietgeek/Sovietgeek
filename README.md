@@ -1,4 +1,4 @@
-![SOVIETGEEK in sculpted metal beside an isometric stack of blue and mint computer chips](assets/banner.webp)
+![SOVIETGEEK in sculpted metal beside an isometric stack of blue and mint computer chips](assets/hero.svg)
 
 # Utkarsh Yadav
 
@@ -14,12 +14,12 @@ I build Java and Spring Boot backends for problems like keeping API docs in sync
 
 | Area | Skills |
 | --- | --- |
-| Core Java | Java 17 & 21, object-oriented design, collections, data structures and algorithms |
-| APIs | Spring Boot, Spring MVC, REST, request validation, OpenAPI, Swagger UI |
-| Security | Spring Security, JWT authentication, access control |
-| Persistence | Spring Data JPA, MySQL, PostgreSQL, H2, Flyway migrations |
-| Reliability | Transactions, row-level locking, idempotency, background jobs, Spring Boot Actuator |
-| Testing and delivery | Maven, Postman, Spring Boot tests, Git, GitHub Actions, Docker Compose |
+| Core Java | <img src="assets/skills/coffee.svg" width="31" height="31" align="middle" alt=""> Java 17 & 21 &nbsp; <img src="assets/skills/boxes.svg" width="31" height="31" align="middle" alt=""> object-oriented design &nbsp; <img src="assets/skills/layers.svg" width="31" height="31" align="middle" alt=""> collections &nbsp; <img src="assets/skills/network.svg" width="31" height="31" align="middle" alt=""> data structures and algorithms |
+| APIs | <img src="assets/skills/leaf.svg" width="31" height="31" align="middle" alt=""> Spring Boot &nbsp; <img src="assets/skills/workflow.svg" width="31" height="31" align="middle" alt=""> Spring MVC &nbsp; <img src="assets/skills/arrow-left-right.svg" width="31" height="31" align="middle" alt=""> REST &nbsp; <img src="assets/skills/list-checks.svg" width="31" height="31" align="middle" alt=""> request validation &nbsp; <img src="assets/skills/file-code-2.svg" width="31" height="31" align="middle" alt=""> OpenAPI &nbsp; <img src="assets/skills/book-open.svg" width="31" height="31" align="middle" alt=""> Swagger UI |
+| Security | <img src="assets/skills/shield-check.svg" width="31" height="31" align="middle" alt=""> Spring Security &nbsp; <img src="assets/skills/key-round.svg" width="31" height="31" align="middle" alt=""> JWT authentication &nbsp; <img src="assets/skills/fingerprint.svg" width="31" height="31" align="middle" alt=""> access control |
+| Persistence | <img src="assets/skills/database-zap.svg" width="31" height="31" align="middle" alt=""> Spring Data JPA &nbsp; <img src="assets/skills/cylinder.svg" width="31" height="31" align="middle" alt=""> MySQL &nbsp; <img src="assets/skills/database.svg" width="31" height="31" align="middle" alt=""> PostgreSQL &nbsp; <img src="assets/skills/hard-drive.svg" width="31" height="31" align="middle" alt=""> H2 &nbsp; <img src="assets/skills/git-branch.svg" width="31" height="31" align="middle" alt=""> Flyway migrations |
+| Reliability | <img src="assets/skills/repeat-2.svg" width="31" height="31" align="middle" alt=""> Transactions &nbsp; <img src="assets/skills/lock-keyhole.svg" width="31" height="31" align="middle" alt=""> row-level locking &nbsp; <img src="assets/skills/copy-check.svg" width="31" height="31" align="middle" alt=""> idempotency &nbsp; <img src="assets/skills/timer.svg" width="31" height="31" align="middle" alt=""> background jobs &nbsp; <img src="assets/skills/activity.svg" width="31" height="31" align="middle" alt=""> Spring Boot Actuator |
+| Testing and delivery | <img src="assets/skills/package.svg" width="31" height="31" align="middle" alt=""> Maven &nbsp; <img src="assets/skills/send.svg" width="31" height="31" align="middle" alt=""> Postman &nbsp; <img src="assets/skills/flask-conical.svg" width="31" height="31" align="middle" alt=""> Spring Boot tests &nbsp; <img src="assets/skills/git-fork.svg" width="31" height="31" align="middle" alt=""> Git &nbsp; <img src="assets/skills/play.svg" width="31" height="31" align="middle" alt=""> GitHub Actions &nbsp; <img src="assets/skills/container.svg" width="31" height="31" align="middle" alt=""> Docker Compose |
 
 ## AI engineering
 
@@ -27,12 +27,14 @@ In [DocuMind AI](https://github.com/Sovietgeek/Documind-AI), I combine keyword a
 
 | Area | Skills |
 | --- | --- |
-| Model integration | Spring AI, Ollama, Llama 3.2, OpenAI embeddings |
-| Document processing | JavaParser, Apache PDFBox, text chunking, token counting |
-| Retrieval-augmented generation (RAG) | Vector embeddings, Qdrant, cosine similarity, BM25, reciprocal rank fusion |
-| Evaluation | Retrieval tests, source citations, handling conflicting evidence and unanswered questions |
+| Model integration | <img src="assets/skills/brain.svg" width="31" height="31" align="middle" alt=""> Spring AI &nbsp; <img src="assets/skills/bot.svg" width="31" height="31" align="middle" alt=""> Ollama &nbsp; <img src="assets/skills/cpu.svg" width="31" height="31" align="middle" alt=""> Llama 3.2 &nbsp; <img src="assets/skills/sparkles.svg" width="31" height="31" align="middle" alt=""> OpenAI embeddings |
+| Document processing | <img src="assets/skills/braces.svg" width="31" height="31" align="middle" alt=""> JavaParser &nbsp; <img src="assets/skills/file-text.svg" width="31" height="31" align="middle" alt=""> Apache PDFBox &nbsp; <img src="assets/skills/scissors.svg" width="31" height="31" align="middle" alt=""> text chunking &nbsp; <img src="assets/skills/tally-5.svg" width="31" height="31" align="middle" alt=""> token counting |
+| Retrieval-augmented generation (RAG) | <img src="assets/skills/waypoints.svg" width="31" height="31" align="middle" alt=""> Vector embeddings &nbsp; <img src="assets/skills/target.svg" width="31" height="31" align="middle" alt=""> Qdrant &nbsp; <img src="assets/skills/triangle.svg" width="31" height="31" align="middle" alt=""> cosine similarity &nbsp; <img src="assets/skills/chart-no-axes-column.svg" width="31" height="31" align="middle" alt=""> BM25 &nbsp; <img src="assets/skills/combine.svg" width="31" height="31" align="middle" alt=""> reciprocal rank fusion |
+| Evaluation | <img src="assets/skills/test-tubes.svg" width="31" height="31" align="middle" alt=""> Retrieval tests &nbsp; <img src="assets/skills/quote.svg" width="31" height="31" align="middle" alt=""> source citations &nbsp; <img src="assets/skills/split.svg" width="31" height="31" align="middle" alt=""> handling conflicting evidence &nbsp; <img src="assets/skills/circle-help.svg" width="31" height="31" align="middle" alt=""> handling unanswered questions |
 
-**Frontend** · JavaScript, TypeScript, React, Next.js, HTML, CSS
+### Frontend
+
+<img src="assets/skills/js.svg" width="31" height="31" align="middle" alt=""> JavaScript &nbsp; <img src="assets/skills/ts.svg" width="31" height="31" align="middle" alt=""> TypeScript &nbsp; <img src="assets/skills/atom.svg" width="31" height="31" align="middle" alt=""> React &nbsp; <img src="assets/skills/next.svg" width="31" height="31" align="middle" alt=""> Next.js &nbsp; <img src="assets/skills/html.svg" width="31" height="31" align="middle" alt=""> HTML &nbsp; <img src="assets/skills/css.svg" width="31" height="31" align="middle" alt=""> CSS
 
 ## Projects
 

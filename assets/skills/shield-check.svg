@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<style>@media(prefers-reduced-motion:no-preference){
+.lift{animation:float 4s ease-in-out -0.38s infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+}</style>
+<defs><linearGradient id="face" x2=".35" y2="1"><stop stop-color="#55daff"/><stop offset=".17" stop-color="#304974"/><stop offset="1" stop-color="#08132b"/></linearGradient></defs>
+<ellipse cx="24" cy="43" rx="16" ry="3" fill="#162135" opacity=".32"/>
+<g class="lift"><rect x="5" y="10" width="38" height="33" rx="10" fill="#081428" stroke="#55daff"/>
+<rect x="5" y="6" width="38" height="33" rx="10" fill="url(#face)" stroke="#55daff" stroke-width="1.4"/>
+<g transform="translate(12 11)" fill="none" stroke="#55daff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</g></g></svg>
