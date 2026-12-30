@@ -1,0 +1,101 @@
+from collections import Counter
+from datetime import datetime, timezone
+from html import escape
+from urllib.error import URLError
+from calendar_graph import days, end, origin, request, json, urlopen, Request, Path
+
+def github(fields):
+    payload = json.dumps({"query": 'query {user(login:"Sovietgeek") {' + fields + '}}'}).encode()
+    with urlopen(request, data=payload, timeout=45) as response:
+        result = json.load(response)
+    if result.get("errors"):
+        raise ValueError(result["errors"])
+    return result["data"]["user"]
+
+def leetcode():
+    query = 'query {matchedUser(username:"Utkarsh239"){submitStatsGlobal{acSubmissionNum{difficulty count}}}}'
+    req = Request("https://leetcode.com/graphql/", json.dumps({"query": query}).encode(),
+                  headers={"Content-Type":"application/json","Referer":"https://leetcode.com/u/Utkarsh239/"})
+    try:
+        with urlopen(req, timeout=20) as response:
+            rows = json.load(response)["data"]["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
+        counts = {row["difficulty"]:row["count"] for row in rows}
+        return [counts[key] for key in ("Easy","Medium","Hard")]
+    except (URLError, TimeoutError, ValueError, KeyError, TypeError):
+        with urlopen("https://alfa-leetcode-api.onrender.com/Utkarsh239/solved", timeout=30) as response:
+            data = json.load(response)
+        return [data[key] for key in ("easySolved","mediumSolved","hardSolved")]
+
+def save(name, height, body):
+    Path(f"assets/{name}.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="{height}" viewBox="0 0 1100 {height}">
+<rect width="1100" height="{height}" rx="22" fill="#071225"/>
+<g font-family="Arial,sans-serif" fill="#e8f4ff">{body}</g></svg>''',encoding="utf8")
+
+def metrics(values, caption):
+    result = f'<text x="35" y="38" font-size="19" fill="#98bbdc">{escape(caption)}</text>'
+    for index,(key,value) in enumerate(values):
+        x = (index+.5)*1100/len(values)
+        result += f'<text x="{x}" y="98" text-anchor="middle" font-size="43" font-weight="bold" fill="#62efd5">{value}</text><text x="{x}" y="132" text-anchor="middle" font-size="21">{key}</text>'
+    return result
+
+def stats():
+    profile = github("""createdAt contributionsCollection { totalCommitContributions }
+      repositories(first:100,privacy:PUBLIC,ownerAffiliations:[OWNER]) {
+        totalCount nodes { stargazerCount languages(first:100){edges{size node{name}}} }
+      }""")
+    repos = profile["repositories"]
+    if len(repos["nodes"]) != repos["totalCount"]:
+        raise ValueError("Repository pagination required")
+    languages = Counter()
+    for repo in repos["nodes"]:
+        for edge in repo["languages"]["edges"]:
+            languages[edge["node"]["name"]] += edge["size"]
+    history = {}
+    for year in range(int(profile["createdAt"][:4]), end.year+1):
+        until = f',to:"{year}-12-31T23:59:59Z"' if year < end.year else ""
+        data = github(f'contributionsCollection(from:"{year}-01-01T00:00:00Z"{until})' +
+                      '{contributionCalendar{weeks{contributionDays{date contributionCount}}}}')
+        for week in data["contributionsCollection"]["contributionCalendar"]["weeks"]:
+            for day in week["contributionDays"]:
+                history[day["date"]] = day["contributionCount"]
+    current = best = 0
+    for day,count in sorted(history.items()):
+        if day == end.isoformat() and not count:
+            continue
+        current = current+1 if count else 0
+        best = max(best,current)
+    body = metrics([("Public repos",repos["totalCount"]),("Stars",sum(r["stargazerCount"] for r in repos["nodes"])),
+                    ("Commits · 1 yr",profile["contributionsCollection"]["totalCommitContributions"]),
+                    ("Streak · days",current),("Best · days",best)],f"GitHub   /   Sovietgeek     ·     {end:%d %b %Y}")
+    body += '<text x="35" y="186" font-size="19" fill="#98bbdc">Top languages by code size</text>'
+    for i,(lang,size) in enumerate(languages.most_common(4)):
+        body += f'<text x="{35+i*265}" y="225" font-size="21">{escape(lang)}  {size/sum(languages.values()):.1%}</text>'
+    save("stats",255,body)
+
+def snake():
+    cells = {divmod((date-origin).days,7):level for date,level,_ in days}
+    points = []
+    for row in range(7):
+        for col in (range(53) if row%2==0 else reversed(range(53))):
+            if (col,row) in cells:
+                points.append((30+20*col,25+20*row,cells[col,row]))
+    path = "M"+" L".join(f"{x} {y}" for x,y,_ in points)
+    colors = ["#172d4d","#2853ac","#418bfa","#34cbd9","#70f5ca"]
+    body = '<style>@media(prefers-reduced-motion:reduce){.snake{display:none}.food{animation:none!important}}@keyframes eat{0%,88%{opacity:.1}92%,100%{opacity:1}}</style>'
+    for i,(x,y,level) in enumerate(points):
+        effect = f'class="food" style="animation:eat 45s {i*36/364:.3f}s infinite"' if level else ""
+        body += f'<rect {effect} x="{x-8}" y="{y-8}" width="16" height="16" rx="4" fill="{colors[level]}"/>'
+    body += f'<g class="snake"><path d="{path}" stroke="#71ffdc" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="120 9000"><animate attributeName="stroke-dashoffset" values="120;-7280;-7400;-7400" keyTimes="0;0.80;0.813;1" dur="45s" repeatCount="indefinite"/></path></g>'
+    save("snake",170,body)
+
+stats()
+snake()
+try:
+    easy,medium,hard = leetcode()
+    assert all(type(n) is int and n >= 0 for n in (easy,medium,hard))
+    save("leetcode",165,metrics([("Solved",easy+medium+hard),("Easy",easy),("Medium",medium),("Hard",hard)],
+         f"LeetCode   /   Utkarsh239     ·     {datetime.now(timezone.utc):%d %b %Y}"))
+except Exception:
+    if not Path("assets/leetcode.svg").exists():
+        raise
+    print("::warning::LeetCode unavailable. Retained the dated snapshot.")
