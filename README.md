@@ -11,6 +11,7 @@ I build Spring Boot APIs and retrieval systems. My recent work focuses on two qu
 [Email me](mailto:utkarshyadav9724@gmail.com) · [Portfolio](https://sovietgeek.github.io/My-Portfolio/) · [LinkedIn](https://www.linkedin.com/in/utkarshyadav/) · [Ask my AI assistant](https://sovietgeek.github.io/My-Portfolio/#ai-chat)
 
 <!-- latest -->
+**Latest project update** · [My-Portfolio](https://github.com/Sovietgeek/My-Portfolio/commit/906ca0047437f69ba2474a6a6c8bcbc26da2aba4) · 2026-12-30
 <!-- latest -->
 
 ## Selected projects
