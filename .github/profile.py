@@ -1,5 +1,5 @@
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from html import escape
 from urllib.error import URLError
 from calendar_graph import days, end, origin, request, json, urlopen, Request, Path
@@ -28,6 +28,9 @@ def leetcode():
 
 def save(name, height, body):
     Path(f"assets/{name}.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="{height}" viewBox="0 0 1100 {height}">
+<style>@media(prefers-color-scheme:light){{
+rect[fill="#071225"]{{fill:#edf5ff}} text{{fill:#183457}} text[fill="#62efd5"]{{fill:#00695e}}
+}}</style>
 <rect width="1100" height="{height}" rx="22" fill="#071225"/>
 <g font-family="Arial,sans-serif" fill="#e8f4ff">{body}</g></svg>''',encoding="utf8")
 
@@ -41,11 +44,21 @@ def metrics(values, caption):
 def stats():
     profile = github("""createdAt contributionsCollection { totalCommitContributions }
       repositories(first:100,privacy:PUBLIC,ownerAffiliations:[OWNER]) {
-        totalCount nodes { stargazerCount languages(first:100){edges{size node{name}}} }
+        totalCount nodes { name isFork isArchived primaryLanguage { name } defaultBranchRef { target { ... on Commit { committedDate url } } } stargazerCount languages(first:100){edges{size node{name}}} }
       }""")
     repos = profile["repositories"]
     if len(repos["nodes"]) != repos["totalCount"]:
         raise ValueError("Repository pagination required")
+    projects = [r for r in repos["nodes"] if r["name"] != "Sovietgeek" and r["primaryLanguage"]
+                and not r["isArchived"] and not r["isFork"] and r["defaultBranchRef"]]
+    latest = max(projects, key=lambda r: r["defaultBranchRef"]["target"]["committedDate"])
+    commit = latest["defaultBranchRef"]["target"]
+    readme = Path("README.md")
+    marker = "<!-- latest -->"
+    parts = readme.read_text(encoding="utf8").split(marker)
+    if len(parts) == 3:
+        parts[1] = f'\n**Latest project update** · [{latest["name"]}]({commit["url"]}) · {commit["committedDate"][:10]}\n'
+        readme.write_text(marker.join(parts), encoding="utf8")
     languages = Counter()
     for repo in repos["nodes"]:
         for edge in repo["languages"]["edges"]:
@@ -112,3 +125,36 @@ except Exception:
     if not Path("assets/leetcode.svg").exists():
         raise
     print("::warning::LeetCode unavailable. Retained the dated snapshot.")
+
+
+def submission_calendar():
+    query = 'query {matchedUser(username:"Utkarsh239"){userCalendar{submissionCalendar}}}'
+    req = Request("https://leetcode.com/graphql/", json.dumps({"query":query}).encode(),
+                  headers={"Content-Type":"application/json","Referer":"https://leetcode.com/u/Utkarsh239/"})
+    try:
+        with urlopen(req, timeout=25) as response:
+            raw = json.loads(json.load(response)["data"]["matchedUser"]["userCalendar"]["submissionCalendar"])
+    except (URLError, TimeoutError, ValueError, KeyError, TypeError):
+        with urlopen("https://alfa-leetcode-api.onrender.com/Utkarsh239/calendar",timeout=25) as response:
+            raw = json.loads(json.load(response)["submissionCalendar"])
+    counts = {datetime.fromtimestamp(int(k),timezone.utc).date():int(v) for k,v in raw.items()}
+    if not counts:
+        raise ValueError("Empty calendar")
+    colors = ["#41526c","#926130","#cb8735","#f9b949","#ffe394"]
+    cells = []
+    total = 0
+    for day,_,_ in days:
+        n = counts.get(day,0)
+        total += n
+        col,row = divmod((day-origin).days,7)
+        color = colors[min(n.bit_length(),4)]
+        cells.append(f'<rect x="{24+col*20}" y="{62+row*20}" width="16" height="16" rx="4" fill="{color}"><title>{day} · {n} submissions</title></rect>')
+    title = f'<text x="25" y="38" font-size="24">LeetCode · {total} submissions over 365 days ending {end}</text>'
+    save("submissions",220,title+"".join(cells))
+
+try:
+    submission_calendar()
+except Exception:
+    if not Path("assets/submissions.svg").exists():
+        raise
+    print("::warning::Submission calendar unavailable. Retained the dated snapshot.")
