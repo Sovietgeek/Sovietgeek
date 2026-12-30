@@ -57,7 +57,7 @@ def stats():
     marker = "<!-- latest -->"
     parts = readme.read_text(encoding="utf8").split(marker)
     if len(parts) == 3:
-        parts[1] = f'\n**Latest project update** · [{latest["name"]}]({commit["url"]}) · {commit["committedDate"][:10]}\n'
+        parts[1] = f'\n**Latest project update** Â· [{latest["name"]}]({commit["url"]}) Â· {commit["committedDate"][:10]}\n'
         readme.write_text(marker.join(parts), encoding="utf8")
     languages = Counter()
     for repo in repos["nodes"]:
@@ -148,8 +148,8 @@ def submission_calendar():
         total += n
         col,row = divmod((day-origin).days,7)
         color = colors[min(n.bit_length(),4)]
-        cells.append(f'<rect x="{24+col*20}" y="{62+row*20}" width="16" height="16" rx="4" fill="{color}"><title>{day} · {n} submissions</title></rect>')
-    title = f'<text x="25" y="38" font-size="24">LeetCode · {total} submissions over 365 days ending {end}</text>'
+        cells.append(f'<rect x="{24+col*20}" y="{62+row*20}" width="16" height="16" rx="4" fill="{color}"><title>{day} Â· {n} submissions</title></rect>')
+    title = f'<text x="25" y="38" font-size="24">LeetCode Â· {total} submissions over 365 days ending {end}</text>'
     save("submissions",220,title+"".join(cells))
 
 try:
