@@ -81,11 +81,24 @@ def snake():
                 points.append((30+20*col,25+20*row,cells[col,row]))
     path = "M"+" L".join(f"{x} {y}" for x,y,_ in points)
     colors = ["#172d4d","#2853ac","#418bfa","#34cbd9","#70f5ca"]
-    body = '<style>@media(prefers-reduced-motion:reduce){.snake{display:none}.food{animation:none!important}}@keyframes eat{0%,88%{opacity:.1}92%,100%{opacity:1}}</style>'
+    body = '<style>@media(prefers-reduced-motion:reduce){.snake{display:none}.food{animation:none!important}}</style>'
     for i,(x,y,level) in enumerate(points):
-        effect = f'class="food" style="animation:eat 45s {i*36/364:.3f}s infinite"' if level else ""
+        effect = ""
+        if level:
+            hit = 80*i/364 + 1
+            body += f'<style>@keyframes eat{i}{{0%,{hit-.2:.2f}%{{opacity:1}}{hit:.2f}%,87%{{opacity:.12}}96%,100%{{opacity:1}}}}</style>'
+            effect = f'class="food" style="animation:eat{i} 45s infinite"'
         body += f'<rect {effect} x="{x-8}" y="{y-8}" width="16" height="16" rx="4" fill="{colors[level]}"/>'
-    body += f'<g class="snake"><path d="{path}" stroke="#71ffdc" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="120 9000"><animate attributeName="stroke-dashoffset" values="120;-7280;-7400;-7400" keyTimes="0;0.80;0.813;1" dur="45s" repeatCount="indefinite"/></path></g>'
+    body += f'<defs><path id="route" d="{path}"/></defs><g class="snake">'
+    for segment in reversed(range(9)):
+        delay = .45 + segment * .095
+        body += f'<g opacity="0"><animate attributeName="opacity" dur="45s" begin="{delay}s" values="1;1;0;0" keyTimes="0;.8;.81;1" repeatCount="indefinite"/>'
+        body += f'<animateMotion dur="45s" begin="{delay}s" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear" rotate="auto" repeatCount="indefinite"><mpath xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#route"/></animateMotion>'
+        body += f'<circle r="{10-segment*.55}" fill="rgb({140-segment*15},245,219)"/>'
+        if segment == 0:
+            body += '<circle cx="4" cy="-4" r="2.2" fill="#071225"/><circle cx="4" cy="4" r="2.2" fill="#071225"/>'
+        body += '</g>'
+    body += '</g>'
     save("snake",170,body)
 
 stats()
