@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 220 64">
+<defs>
+<linearGradient id="night" x2="1" y2=".4"><stop stop-color="#060e21"/><stop offset="1" stop-color="#122650"/></linearGradient>
+<radialGradient id="planet" cx=".28" cy=".2" r=".8"><stop stop-color="#aefff8"/><stop offset=".3" stop-color="#2799ec"/><stop offset=".72" stop-color="#4338ba"/><stop offset="1" stop-color="#141744"/></radialGradient>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.orbit{animation:float 6s ease-in-out infinite} @keyframes float{50%{transform:translateY(-8px)}}
+.star{animation:twinkle 3s infinite alternate} @keyframes twinkle{to{opacity:.16}}
+.key{animation:tap .45s steps(2) infinite alternate} @keyframes tap{to{transform:translateY(-5px)}}
+.wave{animation:flow 8s linear infinite} @keyframes flow{to{transform:translateX(-300px)}}
+}
+</style>
+<rect width="100%" height="100%" rx="20" fill="url(#night)"/>
+<g font-family="Arial,sans-serif" fill="#edf6ff"><g transform="translate(22 18) scale(1.2)" fill="none" stroke="#68fadb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</g><text x="66" y="41" font-size="25">Portfolio</text></g></svg>

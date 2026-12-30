@@ -4,11 +4,35 @@
 
 **Java Backend Developer · AI Engineering · B.Tech CSE, Galgotias University · Class of 2027**
 
-[Portfolio](https://sovietgeek.github.io/My-Portfolio/) · [LinkedIn](https://www.linkedin.com/in/utkarshyadav/) · [GitHub repositories](https://github.com/Sovietgeek?tab=repositories)
+[Ask my AI assistant](https://sovietgeek.github.io/My-Portfolio/#ai-chat) · [Portfolio](https://sovietgeek.github.io/My-Portfolio/) · [LinkedIn](https://www.linkedin.com/in/utkarshyadav/) · [GitHub repositories](https://github.com/Sovietgeek?tab=repositories)
 
-## About me
+![Utkarsh Yadav · Java Developer, AI Engineer and Problem Solver](assets/terminal.svg)
 
-I build Java and Spring Boot backends for problems like keeping API docs in sync with code and finding the nearest available ambulance. I worked on a sustainability app as a Java Full Stack Developer Intern at Infosys Springboard. I practice data structures and algorithms in Java and hold the Oracle Cloud Infrastructure 2025 Generative AI Professional certification.
+I build Java backends and AI tools. In DocuMind, I use source citations to help developers check an answer against code or a PDF. In Emergency 108, I use database locks to keep two requests from assigning the same ambulance.
+
+## Activity
+
+[![Public GitHub repositories, stars, yearly commits, contribution streaks and top languages](assets/stats.svg)](https://github.com/Sovietgeek?tab=repositories)
+
+[![Utkarsh239 on LeetCode · solved problems by difficulty](assets/leetcode.svg)](https://leetcode.com/u/Utkarsh239/)
+
+## Projects
+
+| Project | What I built |
+| --- | --- |
+| [![DocuMind AI · Spring AI · Java 21 · Ollama](assets/project-0.svg)](https://github.com/Sovietgeek/Documind-AI) | [DocuMind AI](https://github.com/Sovietgeek/Documind-AI) · [Walkthrough](https://documind-knowledge-desk.evergreenheron256.chatgpt.site/review.html)<br>Finds mismatches between Spring MVC handlers and API docs, and answers questions about versioned code and PDFs with citations. |
+| [![Emergency 108 · Spring Boot · MySQL · JWT](assets/project-1.svg)](https://github.com/Sovietgeek/Emergency-dispatch-system) | [Emergency 108](https://github.com/Sovietgeek/Emergency-dispatch-system)<br>Assigns the nearest eligible ambulance and uses database locking to prevent concurrent requests from assigning the same vehicle twice. |
+| [![EcoVerse · Java · Spring Boot · PostgreSQL](assets/project-2.svg)](https://github.com/Sovietgeek/Personal-Carbon-Calculator) | [EcoVerse](https://github.com/Sovietgeek/Personal-Carbon-Calculator)<br>Tracks daily carbon emissions and carbon budgets in a full-stack sustainability app. |
+| [![UPI Offline Mesh · Spring Boot · Mesh simulator](assets/project-3.svg)](https://github.com/Sovietgeek/UPI_Without_Internet-main) | [UPI Offline Mesh](https://github.com/Sovietgeek/UPI_Without_Internet-main)<br>Simulates offline payment routing through a Bluetooth-style mesh and demonstrates deduplication on the backend. |
+| [![Face and Glow · Next.js · TypeScript · React](assets/project-4.svg)](https://github.com/Sovietgeek/face-and-glow) | [Face and Glow](https://github.com/Sovietgeek/face-and-glow) · [Live site](https://v0-face-and-glow.vercel.app/)<br>A beauty parlour web app built with Next.js and TypeScript. |
+| [![Portfolio · JavaScript · HTML · CSS](assets/project-5.svg)](https://github.com/Sovietgeek/My-Portfolio) | [Portfolio](https://github.com/Sovietgeek/My-Portfolio) · [Live site](https://sovietgeek.github.io/My-Portfolio/)<br>A desktop-inspired portfolio with draggable windows and an interactive terminal. |
+| [![DSA · Java · Algorithms](assets/project-6.svg)](https://github.com/Sovietgeek/DSA) | [DSA](https://github.com/Sovietgeek/DSA)<br>Java solutions for data-structure and algorithm practice problems. |
+
+## Achievements and experience
+
+- **Oracle Cloud Infrastructure 2025 Certified Generative AI Professional**
+- **Infosys Springboard** · Java Full Stack Developer Intern, Nov 2024 to Jan 2025. I built features for a sustainability app and tested REST endpoints with Postman.
+- **Galgotias University** · B.Tech in Computer Science and Engineering, 2023–2027
 
 ## Java backend
 
@@ -36,20 +60,19 @@ In [DocuMind AI](https://github.com/Sovietgeek/Documind-AI), I combine keyword a
 
 <img src="assets/skills/js.svg" width="31" height="31" align="middle" alt=""> JavaScript &nbsp; <img src="assets/skills/ts.svg" width="31" height="31" align="middle" alt=""> TypeScript &nbsp; <img src="assets/skills/atom.svg" width="31" height="31" align="middle" alt=""> React &nbsp; <img src="assets/skills/next.svg" width="31" height="31" align="middle" alt=""> Next.js &nbsp; <img src="assets/skills/html.svg" width="31" height="31" align="middle" alt=""> HTML &nbsp; <img src="assets/skills/css.svg" width="31" height="31" align="middle" alt=""> CSS
 
-## Projects
-
-| Project | What it does |
-| --- | --- |
-| [DocuMind AI](https://github.com/Sovietgeek/Documind-AI) · [Walkthrough](https://documind-knowledge-desk.evergreenheron256.chatgpt.site/review.html) | Finds mismatches between Spring MVC handlers and API docs, and answers questions about versioned code and PDFs with citations. |
-| [Emergency 108](https://github.com/Sovietgeek/Emergency-dispatch-system) | Assigns the nearest eligible ambulance and uses database locking to prevent concurrent requests from assigning the same vehicle twice. |
-| [EcoVerse](https://github.com/Sovietgeek/Personal-Carbon-Calculator) | Tracks daily carbon emissions and carbon budgets in a full-stack sustainability app. |
-| [UPI Offline Mesh](https://github.com/Sovietgeek/UPI_Without_Internet-main) | Simulates offline payment routing through a Bluetooth-style mesh and demonstrates deduplication on the backend. |
-| [Face and Glow](https://github.com/Sovietgeek/face-and-glow) · [Live site](https://v0-face-and-glow.vercel.app/) | A beauty parlour web app built with Next.js and TypeScript. |
-| [Portfolio](https://github.com/Sovietgeek/My-Portfolio) · [Live site](https://sovietgeek.github.io/My-Portfolio/) | A desktop-inspired portfolio with draggable windows and an interactive terminal. |
-| [DSA](https://github.com/Sovietgeek/DSA) | Java solutions for data-structure and algorithm practice problems. |
-
 ## GitHub contributions
 
 [![Animated 3D calendar of my GitHub contributions over the last 365 days](assets/calendar.svg)](https://github.com/Sovietgeek#js-contribution-activity)
 
+![A pixel snake collecting my contribution blocks](assets/snake.svg)
+
 [View activity](https://github.com/Sovietgeek#js-contribution-activity) · [Daily refresh history](https://github.com/Sovietgeek/Sovietgeek/actions/workflows/calendar.yml)
+
+<p align="center">
+  <a href="https://github.com/Sovietgeek"><img width="21%" alt="GitHub" src="assets/github-link.svg"></a>
+  <a href="https://www.linkedin.com/in/utkarshyadav/"><img width="21%" alt="LinkedIn" src="assets/linkedin-link.svg"></a>
+  <a href="https://sovietgeek.github.io/My-Portfolio/"><img width="21%" alt="Portfolio" src="assets/portfolio-link.svg"></a>
+  <a href="https://leetcode.com/u/Utkarsh239/"><img width="21%" alt="LeetCode" src="assets/leetcode-link.svg"></a>
+</p>
+
+<img src="assets/waves.svg" width="100%" alt="">
