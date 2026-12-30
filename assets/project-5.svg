@@ -4,6 +4,15 @@
 <radialGradient id="planet" cx=".28" cy=".2" r=".8"><stop stop-color="#aefff8"/><stop offset=".3" stop-color="#2799ec"/><stop offset=".72" stop-color="#4338ba"/><stop offset="1" stop-color="#141744"/></radialGradient>
 </defs>
 <style>
+@media(prefers-color-scheme:light){
+#night stop:first-child{stop-color:#f4f8ff}
+#night stop:last-child{stop-color:#deebff}
+text{fill:#102552}
+text[font-size="23"]{fill:#1a5077}
+.orbit g{stroke:#085998}
+.star{fill:#6489bd}
+}
+
 @media (prefers-reduced-motion:no-preference){
 .orbit{animation:float 6s ease-in-out infinite} @keyframes float{50%{transform:translateY(-8px)}}
 .star{animation:twinkle 3s infinite alternate} @keyframes twinkle{to{opacity:.16}}
